@@ -486,12 +486,13 @@
   }
 
   /* ---------- Linku me vlerat ---------- */
+  let shareURL = location.href;
   function syncURL() {
     const p = new URLSearchParams({
       p: $("price").value, o: $("other").value,
       r: rate, c: currency, fx: $("fx").value
     });
-    history.replaceState(null, "", "?" + p.toString());
+    shareURL = location.origin + location.pathname + "?" + p.toString();
   }
   function loadURL() {
     const p = new URLSearchParams(location.search);
@@ -549,7 +550,7 @@
     catch { $("msg").textContent = "Nuk u kopjua. Provo përsëri."; }
   };
   $("share").onclick = async () => {
-    const url = location.href;
+    const url = shareURL;
     if (navigator.share) {
       try { await navigator.share({title: "FatiComerce - Kalkulatori doganor 2027", text: summary(), url}); } catch {}
     } else {
@@ -580,6 +581,7 @@
   setTheme(store.get("fc_theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   $("yr").textContent = new Date().getFullYear();
   loadURL();
+  if (location.search) history.replaceState(null, "", location.pathname);
   renderHistory();
   update();
 </script>
