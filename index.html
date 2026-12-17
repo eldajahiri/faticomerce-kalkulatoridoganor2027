@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1b34">
 <meta name="description" content="Kalkulatori i doganës, akcizës dhe TVSH-së për importin e veturave në Kosovë – FatiComerce, Tahir Jahiri.">
-<meta property="og:title" content="FatiComerce | Kalkulatori i Doganës për Vetura">
+<meta property="og:title" content="FatiComerce - Kalkulatori doganor 2027">
 <meta property="og:description" content="Llogarit menjëherë sa kushton importi i veturës në Kosovë.">
-<title>FatiComerce — Kalkulatori i Doganës</title>
+<title>FatiComerce - Kalkulatori doganor 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -551,7 +551,7 @@
   $("share").onclick = async () => {
     const url = location.href;
     if (navigator.share) {
-      try { await navigator.share({title: "FatiComerce – Kalkulatori", text: summary(), url}); } catch {}
+      try { await navigator.share({title: "FatiComerce - Kalkulatori doganor 2027", text: summary(), url}); } catch {}
     } else {
       try { await navigator.clipboard.writeText(url); $("msg").textContent = "✔ Linku u kopjua. Dërgoja kujt të duash!"; }
       catch { $("msg").textContent = "Nuk u kopjua linku."; }
