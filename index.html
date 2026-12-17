@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="sq" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1b34">
+<meta name="description" content="Kalkulatori i doganës, akcizës dhe TVSH-së për importin e veturave në Kosovë – FatiComerce, Tahir Jahiri.">
+<meta property="og:title" content="FatiComerce | Kalkulatori i Doganës për Vetura">
+<meta property="og:description" content="Llogarit menjëherë sa kushton importi i veturës në Kosovë.">
+<title>FatiComerce — Kalkulatori i Doganës</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1b34; --navy2:#12284a;
+    --primary:#2563eb; --cyan:#06b6d4; --grad:linear-gradient(135deg,#2563eb,#06b6d4);
+    --bg:#f4f7fc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --soft:#eff6ff; --red:#e11d48;
+    --c1:#38bdf8; --c2:#a78bfa; --c3:#fbbf24;
+    --shadow:0 10px 30px -12px rgba(15,23,42,.18), 0 2px 6px rgba(15,23,42,.05);
+    --radius:20px;
+  }
+  [data-theme="dark"]{
+    --bg:#070d1a; --card:#0f1a2e; --text:#e2e8f0; --muted:#94a3b8; --line:#1e2d47;
+    --soft:#13223d; --shadow:0 10px 30px -10px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+    background:var(--bg);color:var(--text);transition:background .3s,color .3s;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:#bfdbfe;color:#0f172a}
+
+  /* ===== HEADER ===== */
+  header{position:sticky;top:0;z-index:20;background:rgba(11,27,52,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  .top{max-width:1150px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo .icon{width:42px;height:42px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 6px 18px -4px rgba(37,99,235,.7)}
+  .logo b{display:block;font-size:19px;font-weight:800;letter-spacing:.2px}
+  .logo span{font-size:12px;color:#94a3b8}
+  nav{margin-left:auto;display:flex;gap:6px}
+  nav a{text-decoration:none;font-size:14px;color:#cbd5e1;padding:8px 12px;border-radius:10px;transition:.2s}
+  nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .theme{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:17px;transition:.2s}
+  .theme:hover{background:rgba(255,255,255,.16)}
+  .phone{background:var(--grad);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(6,182,212,.8);transition:transform .2s}
+  .phone:hover{transform:translateY(-1px)}
+  @media(max-width:820px){nav{display:none}.top{flex-wrap:wrap}.theme{margin-left:auto}}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;padding:48px 20px 96px;
+    background:
+      radial-gradient(600px 300px at 15% 10%, rgba(37,99,235,.45), transparent 60%),
+      radial-gradient(500px 280px at 90% 30%, rgba(6,182,212,.35), transparent 60%),
+      linear-gradient(180deg,#0b1b34,#0a1730);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;
+    background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+    background-size:40px 40px;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent);
+  }
+  .hero-in{max-width:1150px;margin:auto;position:relative;z-index:1}
+  .hero h1{margin:0 0 10px;font-size:clamp(28px,4.4vw,44px);font-weight:800;line-height:1.15;letter-spacing:-.5px}
+  .hero p{margin:0;color:#cbd5e1;max-width:620px;font-size:16px;line-height:1.6}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .badges span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:7px 14px;border-radius:999px;font-size:13px;color:#e2e8f0}
+
+  main{max-width:1150px;margin:-60px auto 0;padding:0 20px 40px;position:relative;z-index:2}
+  .info{background:var(--card);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--c3);padding:12px 16px;border-radius:14px;font-size:14px;margin-bottom:20px;box-shadow:var(--shadow)}
+
+  .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:22px}
+  @media(max-width:920px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .card h2{margin:0 0 16px;font-size:18px;font-weight:800;color:var(--text);letter-spacing:-.2px}
+
+  /* ===== INPUTS ===== */
+  label.lbl{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin:16px 0 7px;font-size:14px}
+  label.lbl small{font-weight:500;color:var(--muted);font-size:12px}
+  .money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);transition:.2s}
+  .money:focus-within{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+  .money span{padding:0 12px 0 14px;color:var(--muted);font-weight:700}
+  .money input{border:0;outline:0;flex:1;padding:13px 14px 13px 0;font-size:18px;font-weight:600;width:100%;background:transparent;color:var(--text);font-family:inherit}
+  .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+  .seg button{border:0;background:transparent;padding:6px 14px;border-radius:9px;cursor:pointer;font-weight:700;color:var(--muted);font-family:inherit;transition:.2s}
+  .seg button.on{background:var(--grad);color:#fff;box-shadow:0 4px 12px -4px rgba(37,99,235,.6)}
+  #fxBox{display:none;margin-top:8px;font-size:13px;color:var(--muted);align-items:center;gap:8px;flex-wrap:wrap}
+  #fxBox input{width:90px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-family:inherit}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .quick button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:.2s}
+  .quick button:hover{border-color:var(--primary);color:var(--primary);background:var(--soft)}
+  .err{color:var(--red);font-size:13px;min-height:18px;margin-top:6px}
+  .opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:9px;cursor:pointer;transition:.2s}
+  .opt:hover{border-color:#93c5fd}
+  .opt:has(input:checked){border-color:var(--primary);background:var(--soft);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .opt input{accent-color:var(--primary);width:18px;height:18px}
+  .opt div{flex:1}
+  .opt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .opt em{font-style:normal;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:17px}
+  .baseline{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--soft);display:flex;justify-content:space-between;font-size:14px;border:1px dashed #93c5fd}
+  .baseline b{color:var(--primary)}
+  [data-theme="dark"] .baseline b{color:var(--c1)}
+
+  /* ===== REZULTATI ===== */
+  .result{
+    color:#fff;border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden;
+    background:
+      radial-gradient(400px 220px at 100% 0%, rgba(6,182,212,.28), transparent 60%),
+      radial-gradient(380px 240px at 0% 100%, rgba(37,99,235,.35), transparent 60%),
+      linear-gradient(160deg,#0b1b34,#0e2244);
+  }
+  .result h2{color:#fff!important}
+  .res-top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;transition:background .5s;box-shadow:0 0 40px -8px rgba(56,189,248,.5)}
+  .donut div{width:108px;height:108px;border-radius:50%;background:#0c1d38;display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.3;color:#94a3b8}
+  .donut b{display:block;font-size:22px;color:#fff;font-weight:800}
+  .big-label{color:#94a3b8;font-size:14px;font-weight:500}
+  .big{
+    font-size:clamp(34px,5vw,46px);font-weight:800;margin:2px 0 6px;letter-spacing:-1px;
+    background:linear-gradient(90deg,#ffffff,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .landed{font-size:14px;color:#cbd5e1}
+  .landed b{color:#fff}
+  .rows{margin-top:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:4px 16px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .row:last-child{border-bottom:0}
+  .row span i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px}
+  .sub-rows{font-size:13px;color:#94a3b8;padding:2px 0 8px 19px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .sub-rows div{display:flex;justify-content:space-between;padding:3px 0}
+  .compare{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .compare div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:13px;color:#cbd5e1;transition:.2s}
+  .compare b{display:block;font-size:19px;margin-top:4px;color:#fff}
+  .compare .sel{border-color:#38bdf8;background:rgba(56,189,248,.12);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+  .diff{margin-top:12px;font-size:14px;color:#cbd5e1}
+  .diff b{color:var(--c3)}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .btns button,.btns a{border:0;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px;text-align:center;font-family:inherit;transition:transform .15s,background .2s}
+  .btns button:hover,.btns a:hover{transform:translateY(-2px)}
+  #copy,#share,#print{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14)}
+  #copy:hover,#share:hover,#print:hover{background:rgba(255,255,255,.15)}
+  #wa{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;box-shadow:0 8px 20px -8px rgba(34,197,94,.8)}
+  #msg{font-size:13px;margin-top:10px;min-height:16px;color:#7dd3fc}
+
+  /* ===== HISTORIA ===== */
+  .history{margin-top:22px}
+  .history ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .history li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:14px;background:var(--bg);transition:.2s}
+  .history li:hover{border-color:var(--primary);transform:translateY(-1px)}
+  .history li b{color:var(--primary)}
+  [data-theme="dark"] .history li b{color:var(--c1)}
+  .history .empty{color:var(--muted);font-size:14px}
+  .history-head{display:flex;justify-content:space-between;align-items:center}
+  .history-head h2{margin-bottom:12px}
+  .history-head button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;font-family:inherit}
+  .history-head button:hover{color:var(--red)}
+
+  /* ===== SEKSIONET ===== */
+  section.block{margin-top:44px}
+  section.block > h2{font-size:26px;font-weight:800;margin:0 0 16px;letter-spacing:-.4px}
+  .rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .rate-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .2s}
+  .rate-card:hover{transform:translateY(-3px)}
+  .rate-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--c1)}
+  .rate-card:nth-child(2)::before{background:var(--c2)}
+  .rate-card:nth-child(3)::before{background:var(--c3)}
+  .rate-card h3{margin:0 0 8px;font-size:17px;font-weight:700}
+  .rate-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px;box-shadow:var(--shadow);transition:.2s}
+  details[open]{border-color:#93c5fd}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:20px;color:var(--primary);line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);line-height:1.7;margin:10px 0 0}
+  .contact{
+    color:#fff;border-radius:24px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+    background:
+      radial-gradient(400px 200px at 100% 0%, rgba(6,182,212,.35), transparent 60%),
+      linear-gradient(135deg,#0b1b34,#1e3a8a);
+    box-shadow:0 20px 40px -20px rgba(30,58,138,.7);
+  }
+  .contact h2{margin:0 0 6px;color:#fff!important;font-size:24px}
+  .contact p{margin:0;color:#cbd5e1}
+  .contact .cbtns{display:flex;gap:10px;flex-wrap:wrap}
+  .contact a{padding:13px 20px;border-radius:14px;text-decoration:none;font-weight:700;transition:transform .15s}
+  .contact a:hover{transform:translateY(-2px)}
+  .contact .c1{background:#fff;color:var(--navy)}
+  .contact .c2{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:28px}
+
+  /* ===== PRINT / PDF ===== */
+  .print-head{display:none}
+  @media print{
+    header,.hero,.quick,.btns,#msg,.history,section.block,footer,.theme,#fxBox,.info{display:none!important}
+    body{background:#fff;color:#000}
+    main{margin:0;padding:0}
+    .print-head{display:block;margin-bottom:16px}
+    .grid{grid-template-columns:1fr 1fr}
+    .card,.result{box-shadow:none;border:1px solid #ccc;background:#fff!important;color:#000!important}
+    .result *,.big{color:#000!important;-webkit-text-fill-color:#000}
+    .donut div{background:#fff}
+    .rows,.compare div{background:#fff;border-color:#ddd}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <a class="logo" href="#">
+      <div class="icon">F</div>
+      <div><b>FatiComerce</b><span>Tahir Jahiri</span></div>
+    </a>
+    <nav>
+      <a href="#kalkulatori">Kalkulatori</a>
+      <a href="#si-llogaritet">Si llogaritet</a>
+      <a href="#pyetje">Pyetje</a>
+      <a href="#kontakt">Kontakti</a>
+    </nav>
+    <button class="theme" id="theme" title="Ndrysho temën" aria-label="Ndrysho temën">🌙</button>
+    <a class="phone" href="tel:+38344161573">📞 044 161 573</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <h1>Sa kushton dogana e veturës tënde?</h1>
+    <p>Shëno vlerën e veturës dhe shih menjëherë doganën, akcizën, TVSH-në dhe shumën përfundimtare.</p>
+    <div class="badges">
+      <span>⚡ Rezultat i menjëhershëm</span>
+      <span>€ / $ me kurs</span>
+      <span>📄 Ruaj si PDF</span>
+      <span>💬 Dërgo në WhatsApp</span>
+    </div>
+  </div>
+</div>
+
+<main id="kalkulatori">
+  <div class="print-head">
+    <h2>FatiComerce · Tahir Jahiri</h2>
+    <p>Tel: 044 161 573 · Llogaritja e doganës për veturë · <span id="pdate"></span></p>
+  </div>
+
+  <div class="info"><b>Kujdes:</b> Llogaritja është orientuese, sipas skemës së paralajmëruar për vitin 2027. Për shumën e saktë na kontaktoni.</div>
+
+  <div class="grid">
+    <!-- ========== TE DHENAT ========== -->
+    <section class="card">
+      <h2>Të dhënat e veturës</h2>
+
+      <label class="lbl">Monedha
+        <span class="seg" id="cur">
+          <button type="button" data-c="EUR" class="on">€ EUR</button>
+          <button type="button" data-c="USD">$ USD</button>
+        </span>
+      </label>
+      <div id="fxBox">1 $ = <input id="fx" type="number" step="0.0001" value="0.92"> € <small>(ndrysho sipas kursit të ditës)</small></div>
+
+      <label class="lbl" for="price">Vlera doganore e veturës</label>
+      <div class="money"><span class="sym">€</span><input id="price" type="number" min="0" step="0.01" value="10000" inputmode="decimal"></div>
+      <div class="quick">
+        <button type="button" data-v="5000">5.000</button>
+        <button type="button" data-v="10000">10.000</button>
+        <button type="button" data-v="15000">15.000</button>
+        <button type="button" data-v="20000">20.000</button>
+        <button type="button" data-v="35000">35.000</button>
+      </div>
+
+      <label class="lbl" for="other">Shpenzime të tjera <small>opsionale</small></label>
+      <div class="money"><span class="sym">€</span><input id="other" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+      <div class="err" id="err"></div>
+
+      <label class="lbl">Origjina e veturës</label>
+      <label class="opt">
+        <input type="radio" name="rate" value="0" checked>
+        <div><b>BE / EFTA / MB</b><small>Me dëshmi origjine (EUR.1)</small></div>
+        <em>0%</em>
+      </label>
+      <label class="opt">
+        <input type="radio" name="rate" value="0.1">
+        <div><b>Vende të tjera</b><small>P.sh. SHBA, Kanada, Kore…</small></div>
+        <em>10%</em>
+      </label>
+
+      <div class="baseline"><span>Vlera për llogaritje (në €)</span><b id="base">—</b></div>
+    </section>
+
+    <!-- ========== REZULTATI ========== -->
+    <section class="card result" aria-live="polite">
+      <h2>Rezultati</h2>
+      <div class="res-top">
+        <div class="donut" id="donut"><div><span>Taksat janë</span><b id="pct">—</b><span>e vlerës</span></div></div>
+        <div>
+          <div class="big-label">Gjithsej për t'u paguar</div>
+          <div class="big" id="total">—</div>
+          <div class="landed">Vetura + taksat: <b id="landed">—</b></div>
+        </div>
+      </div>
+
+      <div class="rows">
+        <div class="row"><span><i style="background:var(--c1)"></i>Dogana <span id="rl">(0%)</span></span><b id="duty">—</b></div>
+        <div class="row"><span><i style="background:var(--c2)"></i>Akciza progresive</span><b id="excise">—</b></div>
+        <div class="sub-rows">
+          <div><span>Pjesa fikse</span><span id="ex1">—</span></div>
+          <div><span>10% e pjesës 10.000–30.000 €</span><span id="ex2">—</span></div>
+          <div><span>20% e pjesës mbi 30.000 €</span><span id="ex3">—</span></div>
+        </div>
+        <div class="row"><span><i style="background:var(--c3)"></i>TVSH (18%)</span><b id="vat">—</b></div>
+      </div>
+
+      <div class="compare">
+        <div id="cmp0">Origjinë BE (0%)<b id="t0">—</b></div>
+        <div id="cmp10">Tjetër (10%)<b id="t10">—</b></div>
+      </div>
+      <div class="diff" id="diff"></div>
+
+      <div class="btns">
+        <button id="copy" type="button">📋 Kopjo</button>
+        <button id="share" type="button">🔗 Shpërnda linkun</button>
+        <button id="print" type="button">📄 Ruaj si PDF</button>
+        <a id="wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+      <div id="msg"></div>
+    </section>
+  </div>
+
+  <!-- ========== HISTORIA ========== -->
+  <section class="card history">
+    <div class="history-head">
+      <h2>Llogaritjet e fundit</h2>
+      <button id="clearH" type="button">Fshij historinë</button>
+    </div>
+    <ul id="hist"></ul>
+  </section>
+
+  <!-- ========== SI LLOGARITET ========== -->
+  <section class="block" id="si-llogaritet">
+    <h2>Si llogaritet?</h2>
+    <div class="rates">
+      <div class="rate-card">
+        <h3>1. Dogana</h3>
+        <p>0% për vetura me origjinë nga BE, EFTA ose MB (me dëshmi origjine). 10% për vetura nga vendet e tjera.</p>
+      </div>
+      <div class="rate-card">
+        <h3>2. Akciza progresive</h3>
+        <p>400 € fikse, plus 10% e pjesës së vlerës nga 10.000 deri 30.000 €, plus 20% e pjesës mbi 30.000 €.</p>
+      </div>
+      <div class="rate-card">
+        <h3>3. TVSH 18%</h3>
+        <p>Llogaritet mbi shumën: vlera doganore + dogana + akciza.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PYETJE ========== -->
+  <section class="block" id="pyetje">
+    <h2>Pyetje të shpeshta</h2>
+    <details>
+      <summary>Çka është vlera doganore?</summary>
+      <p>Është vlera e veturës që e përcakton dogana. Mbi këtë vlerë llogariten dogana, akciza dhe TVSH-ja.</p>
+    </details>
+    <details>
+      <summary>A është kjo shuma përfundimtare?</summary>
+      <p>Jo. Llogaritja është orientuese. Shuma e saktë varet nga vlerësimi i doganës, dokumentet dhe rregullat zyrtare në fuqi. Na kontaktoni për ofertë të saktë.</p>
+    </details>
+    <details>
+      <summary>Çmimi është në dollarë, çka bëj?</summary>
+      <p>Zgjidh "$ USD" lart dhe shëno kursin e ditës. Kalkulatori e kthen vetë vlerën në euro.</p>
+    </details>
+  </section>
+
+  <!-- ========== KONTAKTI ========== -->
+  <section class="block" id="kontakt">
+    <div class="contact">
+      <div>
+        <h2>Keni nevojë për ndihmë me doganën?</h2>
+        <p>Na kontaktoni: FatiComerce, Tahir Jahiri</p>
+      </div>
+      <div class="cbtns">
+        <a class="c1" href="tel:+38344161573">📞 044 161 573</a>
+        <a class="c2" href="https://wa.me/38344161573" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> FatiComerce · Tahir Jahiri · Tel. 044 161 573</footer>
+
+<script>
+  const PHONE = "38344161573";
+  const $ = id => document.getElementById(id);
+  const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+  const eur = n => n == null || !Number.isFinite(n) ? "—" :
+    n.toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+
+  /* ---------- Ruajtja lokale ---------- */
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  /* ---------- LLOGARITJA ---------- */
+  function calc(base, rate) {
+    if (!Number.isFinite(base) || base <= 0 || base > 10000000) return null;
+    const duty = r2(base * rate);
+    const ex1 = 400;
+    const ex2 = r2(Math.min(Math.max(base - 10000, 0), 20000) * 0.10);
+    const ex3 = r2(Math.max(base - 30000, 0) * 0.20);
+    const excise = r2(ex1 + ex2 + ex3);
+    const vat = r2((base + duty + excise) * 0.18);
+    const total = r2(duty + excise + vat);
+    return {duty, ex1, ex2, ex3, excise, vat, total, landed: r2(base + total)};
+  }
+
+  /* ---------- Gjendja ---------- */
+  let currency = "EUR", res = null, base = 0, rate = 0, shown = 0;
+
+  function readInputs() {
+    const fx = currency === "USD" ? (Number($("fx").value) || 0) : 1;
+    const sum = (Number($("price").value) || 0) + (Number($("other").value) || 0);
+    base = r2(sum * fx);
+    rate = Number(document.querySelector("input[name=rate]:checked").value);
+  }
+
+  /* Numri qe rritet me animacion */
+  function animateTotal(to) {
+    const from = shown, start = performance.now(), dur = 450;
+    function step(t) {
+      const p = Math.min((t - start) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      shown = from + (to - from) * e;
+      $("total").textContent = eur(shown);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function update() {
+    readInputs();
+    res = calc(base, rate);
+
+    $("err").textContent = res ? "" : "Shëno një vlerë më të madhe se 0 (deri 10.000.000 €).";
+    $("base").textContent = res ? eur(base) : "—";
+    $("rl").textContent = "(" + Math.round(rate * 100) + "%)";
+    ["duty","excise","vat","landed","ex1","ex2","ex3"].forEach(k => $(k).textContent = eur(res?.[k]));
+
+    if (res) {
+      animateTotal(res.total);
+      const a = 100 * res.duty / res.total, b = a + 100 * res.excise / res.total;
+      $("donut").style.background =
+        `conic-gradient(var(--c1) 0 ${a}%, var(--c2) ${a}% ${b}%, var(--c3) ${b}% 100%)`;
+      $("pct").textContent = Math.round(100 * res.total / base) + "%";
+
+      const t0 = calc(base, 0).total, t10 = calc(base, 0.1).total;
+      $("t0").textContent = eur(t0);
+      $("t10").textContent = eur(t10);
+      $("cmp0").classList.toggle("sel", rate === 0);
+      $("cmp10").classList.toggle("sel", rate !== 0);
+      $("diff").innerHTML = "Pa origjinë BE paguan <b>" + eur(t10 - t0) + "</b> më shumë.";
+    } else {
+      shown = 0; $("total").textContent = "—";
+      $("donut").style.background = "rgba(255,255,255,.15)";
+      $("pct").textContent = "—"; $("t0").textContent = $("t10").textContent = "—"; $("diff").textContent = "";
+    }
+
+    $("wa").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(summary());
+    $("msg").textContent = "";
+    syncURL();
+    queueHistory();
+  }
+
+  function summary() {
+    if (!res) return "Përshëndetje, kam një pyetje për doganën e veturës.";
+    return [
+      "Përshëndetje! Llogaritja nga kalkulatori FatiComerce:",
+      "Vlera doganore: " + eur(base),
+      "Origjina: " + (rate === 0 ? "BE/EFTA/MB (0%)" : "Tjetër (10%)"),
+      "Dogana: " + eur(res.duty),
+      "Akciza: " + eur(res.excise),
+      "TVSH: " + eur(res.vat),
+      "Gjithsej taksat: " + eur(res.total),
+      "Vetura + taksat: " + eur(res.landed)
+    ].join("\n");
+  }
+
+  /* ---------- Linku me vlerat ---------- */
+  function syncURL() {
+    const p = new URLSearchParams({
+      p: $("price").value, o: $("other").value,
+      r: rate, c: currency, fx: $("fx").value
+    });
+    history.replaceState(null, "", "?" + p.toString());
+  }
+  function loadURL() {
+    const p = new URLSearchParams(location.search);
+    if (p.has("p")) $("price").value = p.get("p");
+    if (p.has("o")) $("other").value = p.get("o");
+    if (p.has("fx")) $("fx").value = p.get("fx");
+    if (p.get("r") === "0.1") document.querySelector("input[value='0.1']").checked = true;
+    if (p.get("c") === "USD") setCurrency("USD", false);
+  }
+
+  /* ---------- Monedha ---------- */
+  function setCurrency(c, run = true) {
+    currency = c;
+    document.querySelectorAll("#cur button").forEach(b => b.classList.toggle("on", b.dataset.c === c));
+    document.querySelectorAll(".sym").forEach(s => s.textContent = c === "USD" ? "$" : "€");
+    $("fxBox").style.display = c === "USD" ? "flex" : "none";
+    if (run) update();
+  }
+
+  /* ---------- Historia ---------- */
+  let hTimer;
+  function queueHistory() {
+    clearTimeout(hTimer);
+    if (!res) return;
+    hTimer = setTimeout(() => {
+      let h = store.get("fc_hist", []);
+      h = h.filter(x => !(x.base === base && x.rate === rate));
+      h.unshift({base, rate, total: res.total, when: Date.now(),
+                 p: $("price").value, o: $("other").value, c: currency, fx: $("fx").value});
+      store.set("fc_hist", h.slice(0, 6));
+      renderHistory();
+    }, 1500);
+  }
+  function renderHistory() {
+    const h = store.get("fc_hist", []);
+    $("hist").innerHTML = h.length ? "" : '<li class="empty" style="cursor:default">Ende nuk ka llogaritje.</li>';
+    h.forEach(x => {
+      const li = document.createElement("li");
+      const d = new Date(x.when).toLocaleString("sq-AL", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+      li.innerHTML = `<span>${eur(x.base)} · ${x.rate === 0 ? "BE 0%" : "10%"}</span><span><b>${eur(x.total)}</b> <small style="color:var(--muted)">${d}</small></span>`;
+      li.onclick = () => {
+        $("price").value = x.p; $("other").value = x.o || 0; $("fx").value = x.fx;
+        document.querySelector(`input[value='${x.rate === 0 ? "0" : "0.1"}']`).checked = true;
+        setCurrency(x.c);
+        window.scrollTo({top: $("kalkulatori").offsetTop - 80, behavior: "smooth"});
+      };
+      $("hist").appendChild(li);
+    });
+  }
+  $("clearH").onclick = () => { store.set("fc_hist", []); renderHistory(); };
+
+  /* ---------- Butonat ---------- */
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(summary()); $("msg").textContent = "✔ U kopjua!"; }
+    catch { $("msg").textContent = "Nuk u kopjua. Provo përsëri."; }
+  };
+  $("share").onclick = async () => {
+    const url = location.href;
+    if (navigator.share) {
+      try { await navigator.share({title: "FatiComerce – Kalkulatori", text: summary(), url}); } catch {}
+    } else {
+      try { await navigator.clipboard.writeText(url); $("msg").textContent = "✔ Linku u kopjua. Dërgoja kujt të duash!"; }
+      catch { $("msg").textContent = "Nuk u kopjua linku."; }
+    }
+  };
+  $("print").onclick = () => {
+    $("pdate").textContent = new Date().toLocaleDateString("sq-AL");
+    window.print();
+  };
+
+  /* ---------- Tema e erret / e ndritshme ---------- */
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    $("theme").textContent = t === "dark" ? "☀️" : "🌙";
+    store.set("fc_theme", t);
+  }
+  $("theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+  /* ---------- Lidhjet ---------- */
+  ["price","other","fx"].forEach(id => $(id).addEventListener("input", update));
+  document.querySelectorAll("input[name=rate]").forEach(e => e.addEventListener("change", update));
+  document.querySelectorAll("#cur button").forEach(b => b.onclick = () => setCurrency(b.dataset.c));
+  document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { $("price").value = b.dataset.v; update(); });
+
+  /* ---------- Fillimi ---------- */
+  setTheme(store.get("fc_theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  $("yr").textContent = new Date().getFullYear();
+  loadURL();
+  renderHistory();
+  update();
+</script>
+</body>
+</html>
