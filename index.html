@@ -578,7 +578,7 @@
   document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { $("price").value = b.dataset.v; update(); });
 
   /* ---------- Fillimi ---------- */
-  setTheme(store.get("fc_theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  setTheme(store.get("fc_theme", "light"));
   $("yr").textContent = new Date().getFullYear();
   loadURL();
   if (location.search) history.replaceState(null, "", location.pathname);
